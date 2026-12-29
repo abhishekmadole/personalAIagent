@@ -15,16 +15,17 @@ client=genai.Client(api_key=api_key)
 
 # print(response.text)
 
+chat = client.chats.create(
+    model="gemini-3.5-flash-lite"
+)
+
 while True:
-    querry=input("you: ").strip()
+    querry = input("you: ").strip()
 
     if querry.lower() =="exit":
-        print("Agent: Bye Cutie")
+        print("Agent: Bye! cutie")
         break
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=querry
-    )
+    response = chat.send_message(querry)
 
-    print("Agent: ",response.text)
+    print("Agent:",response.text)
